@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
 import { use } from "react";
+import { API_BASE } from '@/lib/api';
 
 export default function TermsPage({
   params,
@@ -18,7 +19,7 @@ export default function TermsPage({
   const [accepted, setAccepted] = useState(false);
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/invite/${token}`)
+    fetch(`${API_BASE}/api/invite/${token}`)
       .then(res => res.json())
       .then(data => {
         if (data.error) setError(data.error);
@@ -33,7 +34,7 @@ export default function TermsPage({
 
   const handleAccept = async () => {
     try {
-      const res = await fetch(`http://localhost:5000/api/invite/${token}/accept`, {
+      const res = await fetch(`${API_BASE}/api/invite/${token}/accept`, {
         method: 'POST'
       });
       const data = await res.json();

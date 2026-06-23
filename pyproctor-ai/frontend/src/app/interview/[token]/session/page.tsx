@@ -3,6 +3,7 @@
 import { use, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ProctoringService } from '@/lib/proctoring';
+import { API_BASE } from '@/lib/api';
 
 export default function SessionPage({
   params,
@@ -38,7 +39,7 @@ export default function SessionPage({
           console.warn(`Proctor Event: ${eventType}`);
           const sessionId = localStorage.getItem('sessionId');
           try {
-            await fetch(`http://localhost:5000/api/sessions/${sessionId}/proctoring-event`, {
+            await fetch(`${API_BASE}/api/sessions/${sessionId}/proctoring-event`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ eventType, snapshotUrl })
@@ -76,7 +77,7 @@ export default function SessionPage({
 
   const fetchNextQuestion = async () => {
     const sessionId = localStorage.getItem('sessionId');
-    const res = await fetch(`http://localhost:5000/api/sessions/${sessionId}/next-question`);
+    const res = await fetch(`${API_BASE}/api/sessions/${sessionId}/next-question`);
     const data = await res.json();
     if (data.complete) {
       completeInterview();
@@ -88,7 +89,7 @@ export default function SessionPage({
 
   const completeInterview = async () => {
     const sessionId = localStorage.getItem('sessionId');
-    await fetch(`http://localhost:5000/api/sessions/${sessionId}/complete`, { method: 'POST' });
+    await fetch(`${API_BASE}/api/sessions/${sessionId}/complete`, { method: 'POST' });
     proctorRef.current?.stopProctoring();
     alert('Interview submitted successfully!');
     // Here we could redirect to a thank you page
@@ -98,7 +99,7 @@ export default function SessionPage({
   const submitAnswer = async () => {
     if (!question || !answerText.trim()) return;
     const sessionId = localStorage.getItem('sessionId');
-    await fetch(`http://localhost:5000/api/sessions/${sessionId}/answer`, {
+    await fetch(`${API_BASE}/api/sessions/${sessionId}/answer`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ questionId: question.id, answerText })

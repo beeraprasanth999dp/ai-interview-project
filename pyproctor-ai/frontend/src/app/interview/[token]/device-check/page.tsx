@@ -2,6 +2,7 @@
 
 import { use, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { API_BASE } from '@/lib/api';
 
 export default function DeviceCheckPage({
   params,
@@ -63,7 +64,7 @@ export default function DeviceCheckPage({
     if (!stream) return;
     try {
       const sessionId = localStorage.getItem('sessionId');
-      await fetch(`http://localhost:5000/api/sessions/${sessionId}/start`, { method: 'POST' });
+      await fetch(`${API_BASE}/api/sessions/${sessionId}/start`, { method: 'POST' });
       router.push(`/interview/${token}/session`);
     } catch (err) {
       alert('Failed to start session');

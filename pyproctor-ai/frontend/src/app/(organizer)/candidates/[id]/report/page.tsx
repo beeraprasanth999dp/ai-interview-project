@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useParams } from "next/navigation";
+import { API_BASE } from '@/lib/api';
 
 export default function ReportPage() {
   const params = useParams();
@@ -17,7 +18,7 @@ export default function ReportPage() {
       if (!token) return router.push('/login');
 
       try {
-        const res = await fetch(`http://localhost:5000/api/candidates/${id}/report`, {
+        const res = await fetch(`${API_BASE}/api/candidates/${id}/report`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         const data = await res.json();

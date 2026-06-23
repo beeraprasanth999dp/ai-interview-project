@@ -1,5 +1,10 @@
 node_modules
+dist
 # Keep environment variables out of version control
 .env
+.env.local
 
 /generated/prisma
+# SQLite dev database — don't commit
+dev.db
+prisma/dev.db

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { API_BASE } from '@/lib/api';
 
 interface Candidate {
   id: string;
@@ -24,7 +25,7 @@ export default function DashboardPage() {
     if (!token) return router.push('/login');
 
     try {
-      const res = await fetch('http://localhost:5000/api/candidates', {
+      const res = await fetch(`${API_BASE}/api/candidates`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.status === 401) return router.push('/login');
@@ -45,7 +46,7 @@ export default function DashboardPage() {
     e.preventDefault();
     const token = localStorage.getItem('organizerToken');
     try {
-      await fetch('http://localhost:5000/api/candidates', {
+      await fetch(`${API_BASE}/api/candidates`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -64,7 +65,7 @@ export default function DashboardPage() {
   const handleGrantAccess = async (id: string) => {
     const token = localStorage.getItem('organizerToken');
     try {
-      const res = await fetch(`http://localhost:5000/api/candidates/${id}/grant-access`, {
+      const res = await fetch(`${API_BASE}/api/candidates/${id}/grant-access`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` }
       });

@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import crypto from 'crypto';
 import prisma from '../config/db';
 import { AuthRequest } from '../middleware/auth.middleware';
+import { sendInvitationEmail } from '../services/email.service';
 
 export const addCandidate = async (req: AuthRequest, res: Response) => {
   try {
@@ -64,13 +65,17 @@ export const grantAccess = async (req: AuthRequest, res: Response) => {
     });
 
     const inviteLink = `${process.env.FRONTEND_URL}/interview/${token}/terms`;
-    console.log(`\n\n--- MOCK EMAIL ---`);
-    console.log(`To: ${candidate.email}`);
-    console.log(`Subject: PyProctor AI Interview Invitation`);
-    console.log(`Link: ${inviteLink}`);
-    console.log(`------------------\n\n`);
 
-    res.json({ message: 'Access granted, email sent (mocked)', inviteLink });
+    // Send real invitation email
+    try {
+      await sendInvitationEmail(candidate.email, candidate.name, inviteLink);
+      console.log(`[Email] Invitation sent to ${candidate.email}`);
+    } catch (emailError) {
+      console.error('[Email] Failed to send invitation email:', emailError);
+      // Don't fail the request if email sending fails — log and continue
+    }
+
+    res.json({ message: 'Access granted, invitation email sent', inviteLink });
   } catch (error) {
     res.status(500).json({ error: 'Failed to grant access' });
   }
